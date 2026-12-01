@@ -22,7 +22,7 @@ export default function App() {
       }
     }
     setTimeout(() => {
-      window.open("https://chat.whatsapp.com/ITUxAmoDIL3LJux6lqyGCv?s=cl&p=i&ilr=2", "_blank");
+      window.open("https://chat.whatsapp.com/BpyBcv6Rnk37onN4NWmslV?s=cl&p=a&iam=2", "_blank");
     }, 150);
   };
 
