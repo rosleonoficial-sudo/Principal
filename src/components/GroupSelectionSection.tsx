@@ -3,23 +3,61 @@ import { Smartphone, Home, Star, Plus, TrendingUp, Calendar, ArrowUp, Megaphone 
 
 interface GroupSelectionSectionProps {
   onOpenEletronicos?: (e?: React.MouseEvent) => void;
-  onOpenFitness?: (e?: React.MouseEvent) => void;
-  onOpenOfertasGerais?: (e?: React.MouseEvent) => void;
-  onOpenAutomotivo?: (e?: React.MouseEvent) => void;
-  onOpenCanalWhatsApp?: () => void;
-  onOpenCanalTelegram?: () => void;
 }
+
+const scrollToTarget = (targetId: string) => {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+
+  let fixedHeaderBottom = 0;
+  const headerCandidates = document.querySelectorAll('header, [data-fixed-header], .fixed.top-0, .sticky.top-0');
+  headerCandidates.forEach((node) => {
+    const style = window.getComputedStyle(node);
+    if (style.position === 'fixed' || style.position === 'sticky') {
+      const nodeRect = node.getBoundingClientRect();
+      if (nodeRect.top <= 10 && nodeRect.bottom > fixedHeaderBottom) {
+        fixedHeaderBottom = nodeRect.bottom;
+      }
+    }
+  });
+
+  const rect = el.getBoundingClientRect();
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+  const availableHeight = Math.max(0, viewportHeight - fixedHeaderBottom);
+
+  const breathingMargin = 16;
+  const centeredOffset = Math.max(
+    fixedHeaderBottom + breathingMargin,
+    fixedHeaderBottom + Math.round((availableHeight - rect.height) / 2)
+  );
+  const topOffset = Math.min(centeredOffset, fixedHeaderBottom + 120);
+  const targetTop = Math.max(0, window.scrollY + rect.top - topOffset);
+
+  window.scrollTo({
+    top: targetTop,
+    behavior: 'smooth',
+  });
+};
 
 export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
   onOpenEletronicos,
-  onOpenOfertasGerais,
-  onOpenCanalWhatsApp,
-  onOpenCanalTelegram,
 }) => {
   const handleScrollToButtons = () => {
-    const el = document.getElementById('action-buttons');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    scrollToTarget('action-buttons');
+  };
+
+  const handleScrollToOfertasGerais = () => {
+    scrollToTarget('btn-ofertas-gerais');
+  };
+
+  const handleScrollToChannels = () => {
+    scrollToTarget('channel-buttons');
+  };
+
+  const handleCardKeyDown = (e: React.KeyboardEvent, action: () => void) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      action();
     }
   };
 
@@ -82,9 +120,13 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
           </div>
         </div>
 
-        {/* Card 2: Grupo Ofertas Gerais */}
+        {/* Card 2: Grupo Ofertas Gerais (Internal scroll shortcut to top Ofertas Gerais button) */}
         <div 
-          onClick={onOpenOfertasGerais || handleScrollToButtons}
+          id="card-ofertas-gerais"
+          role="button"
+          tabIndex={0}
+          onClick={handleScrollToOfertasGerais}
+          onKeyDown={(e) => handleCardKeyDown(e, handleScrollToOfertasGerais)}
           className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-amber-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all cursor-pointer active:scale-[0.98]"
         >
           {/* Left Visual Container */}
@@ -116,9 +158,14 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
           </div>
         </div>
 
-        {/* Card 5: Canais */}
+        {/* Card 3: Canais (Internal scroll shortcut to top Canal do WhatsApp & Telegram buttons) */}
         <div
-          className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-zinc-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all"
+          id="card-canais"
+          role="button"
+          tabIndex={0}
+          onClick={handleScrollToChannels}
+          onKeyDown={(e) => handleCardKeyDown(e, handleScrollToChannels)}
+          className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-zinc-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all cursor-pointer active:scale-[0.98]"
         >
           {/* Left Visual Container */}
           <div className="w-[85px] sm:w-[95px] h-[58px] sm:h-[62px] bg-gradient-to-br from-emerald-500/10 via-sky-500/10 to-blue-500/15 rounded-lg flex flex-col items-center justify-center relative overflow-hidden shrink-0 border border-zinc-200/80 p-0.5 text-center">
@@ -156,25 +203,13 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
               </h3>
             </div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <a
-                href="https://whatsapp.com/channel/0029Vb8m8IX11ulGv1sUQy1B"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={onOpenCanalWhatsApp}
-                className="text-xs sm:text-[13px] font-bold text-[#1ea851] hover:text-[#17873f] hover:underline transition-colors"
-              >
+              <span className="text-xs sm:text-[13px] font-bold text-[#1ea851]">
                 WhatsApp
-              </a>
+              </span>
               <span className="text-zinc-300 text-xs select-none">•</span>
-              <a
-                href="https://t.me/ofertasrosleon"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={onOpenCanalTelegram}
-                className="text-xs sm:text-[13px] font-bold text-[#229ED9] hover:text-[#1b82b3] hover:underline transition-colors"
-              >
+              <span className="text-xs sm:text-[13px] font-bold text-[#229ED9]">
                 Telegram
-              </a>
+              </span>
             </div>
             <p className="text-zinc-600 text-[10.5px] sm:text-[11.5px] leading-snug mt-0.5">
               Enviamos ofertas gerais.
