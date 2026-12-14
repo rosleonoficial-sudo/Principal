@@ -1,18 +1,20 @@
 import React from 'react';
-import { Smartphone, Dumbbell, Home, Car, Star, Plus, TrendingUp, Calendar, ArrowUp } from 'lucide-react';
+import { Smartphone, Home, Star, Plus, TrendingUp, Calendar, ArrowUp, Megaphone } from 'lucide-react';
 
 interface GroupSelectionSectionProps {
   onOpenEletronicos?: (e?: React.MouseEvent) => void;
   onOpenFitness?: (e?: React.MouseEvent) => void;
   onOpenOfertasGerais?: (e?: React.MouseEvent) => void;
   onOpenAutomotivo?: (e?: React.MouseEvent) => void;
+  onOpenCanalWhatsApp?: () => void;
+  onOpenCanalTelegram?: () => void;
 }
 
 export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
   onOpenEletronicos,
-  onOpenFitness,
   onOpenOfertasGerais,
-  onOpenAutomotivo,
+  onOpenCanalWhatsApp,
+  onOpenCanalTelegram,
 }) => {
   const handleScrollToButtons = () => {
     const el = document.getElementById('action-buttons');
@@ -80,73 +82,7 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
           </div>
         </div>
 
-        {/* Card 2: Grupo Fitness */}
-        <div 
-          onClick={onOpenFitness || handleScrollToButtons}
-          className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all cursor-pointer active:scale-[0.98]"
-        >
-          {/* Left Visual Container */}
-          <div className="w-[85px] sm:w-[95px] h-[58px] sm:h-[62px] bg-gradient-to-br from-emerald-500/10 via-green-500/15 to-teal-600/20 rounded-lg flex flex-col items-center justify-center relative overflow-hidden shrink-0 border border-emerald-200/60 p-0.5 text-center">
-            <div className="flex items-center justify-center gap-0.5 text-base sm:text-lg select-none mb-0.5">
-              <span>👟</span>
-              <span>🏋️‍♂️</span>
-              <span>⚡</span>
-            </div>
-            <span className="text-emerald-700 bg-emerald-100/90 px-1.5 py-0.2 rounded-full text-[8px] font-bold shadow-2xs leading-none">
-              Fitness & Saúde
-            </span>
-          </div>
-
-          {/* Right Text Info */}
-          <div className="flex-1 min-w-0 text-left">
-            <div className="flex items-center gap-1 mb-0.5">
-              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0">
-                <Dumbbell className="w-2.5 h-2.5 stroke-[2.5]" />
-              </div>
-              <h3 className="text-xs sm:text-sm font-black text-zinc-900 tracking-tight truncate">
-                Grupo Fitness
-              </h3>
-            </div>
-            <p className="text-zinc-700 text-[10.5px] sm:text-[11.5px] leading-snug">
-              Tênis, suplementos e roupas para <strong className="text-emerald-600 font-bold">pagar menos.</strong>
-            </p>
-          </div>
-        </div>
-
-        {/* Card 3: Grupo Automotivo */}
-        <div 
-          onClick={onOpenAutomotivo || handleScrollToButtons}
-          className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-blue-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all cursor-pointer active:scale-[0.98]"
-        >
-          {/* Left Visual Container */}
-          <div className="w-[85px] sm:w-[95px] h-[58px] sm:h-[62px] bg-gradient-to-br from-blue-500/10 via-indigo-500/15 to-blue-600/20 rounded-lg flex flex-col items-center justify-center relative overflow-hidden shrink-0 border border-blue-200/60 p-0.5 text-center">
-            <div className="flex items-center justify-center gap-0.5 text-base sm:text-lg select-none mb-0.5">
-              <span>🚗</span>
-              <span>🏎️</span>
-              <span>🛞</span>
-            </div>
-            <span className="text-blue-700 bg-blue-100/90 px-1.5 py-0.2 rounded-full text-[8px] font-bold shadow-2xs leading-none">
-              Auto & Carros
-            </span>
-          </div>
-
-          {/* Right Text Info */}
-          <div className="flex-1 min-w-0 text-left">
-            <div className="flex items-center gap-1 mb-0.5">
-              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded bg-blue-100/80 text-blue-600 flex items-center justify-center shrink-0">
-                <Car className="w-2.5 h-2.5 stroke-[2.5]" />
-              </div>
-              <h3 className="text-xs sm:text-sm font-black text-zinc-900 tracking-tight truncate">
-                Grupo Automotivo
-              </h3>
-            </div>
-            <p className="text-zinc-700 text-[10.5px] sm:text-[11.5px] leading-snug">
-              Som, multimídia, <strong className="text-zinc-900 font-bold">acessórios, pneus</strong> e produtos de limpeza. Tudo para o seu carro com <strong className="text-emerald-600 font-bold">ofertas todos os dias.</strong>
-            </p>
-          </div>
-        </div>
-
-        {/* Card 4: Grupo Ofertas Gerais */}
+        {/* Card 2: Grupo Ofertas Gerais */}
         <div 
           onClick={onOpenOfertasGerais || handleScrollToButtons}
           className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-amber-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all cursor-pointer active:scale-[0.98]"
@@ -179,6 +115,72 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
             </p>
           </div>
         </div>
+
+        {/* Card 5: Canais */}
+        <div
+          className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-zinc-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all"
+        >
+          {/* Left Visual Container */}
+          <div className="w-[85px] sm:w-[95px] h-[58px] sm:h-[62px] bg-gradient-to-br from-emerald-500/10 via-sky-500/10 to-blue-500/15 rounded-lg flex flex-col items-center justify-center relative overflow-hidden shrink-0 border border-zinc-200/80 p-0.5 text-center">
+            <div className="flex items-center justify-center gap-2 select-none mb-0.5">
+              {/* WhatsApp Icon */}
+              <svg
+                className="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-current text-[#25D366]"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.437 0 9.852-4.386 9.855-9.775.002-2.611-1.013-5.065-2.859-6.91-1.845-1.847-4.3-2.864-6.912-2.865-5.44 0-9.856 4.385-9.86 9.776-.001 1.916.499 3.79 1.447 5.4l-.94 3.43 3.519-.918zM17.487 14.39c-.3-.149-1.772-.874-2.042-.973-.27-.099-.467-.149-.662.149-.195.297-.756.973-.927 1.171-.171.197-.341.221-.641.073-.3-.149-1.265-.466-2.41-1.487-.891-.795-1.493-1.778-1.668-2.076-.175-.297-.019-.458.13-.606.134-.133.3-.347.45-.52.149-.174.199-.297.299-.496.099-.198.05-.372-.025-.521-.075-.149-.662-1.595-.908-2.189-.24-.578-.48-.5-.662-.51-.17-.008-.367-.01-.563-.01-.197 0-.518.074-.789.372-.27.297-1.03 1.011-1.03 2.463 0 1.453 1.056 2.858 1.203 3.056.149.198 2.078 3.175 5.037 4.453.704.304 1.253.486 1.68.621.71.224 1.354.193 1.864.118.57-.085 1.771-.724 2.022-1.423.25-.699.25-1.298.175-1.422-.075-.125-.27-.199-.57-.349z" />
+              </svg>
+              {/* Telegram Icon */}
+              <svg
+                className="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-current text-[#229ED9]"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.459 0 .661-.21.918-.46l2.204-2.144 4.584 3.385c.845.466 1.454.226 1.665-.783l3.008-14.168c.309-1.238-.472-1.8-1.472-1.345z" />
+              </svg>
+            </div>
+            <span className="text-zinc-700 bg-white/90 px-1.5 py-0.2 rounded-full text-[7.5px] font-bold shadow-2xs leading-none">
+              Canais Oficiais
+            </span>
+          </div>
+
+          {/* Right Text Info */}
+          <div className="flex-1 min-w-0 text-left">
+            <div className="flex items-center gap-1 mb-0.5">
+              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0">
+                <Megaphone className="w-2.5 h-2.5 stroke-[2.5]" />
+              </div>
+              <h3 className="text-xs sm:text-sm font-black text-zinc-900 tracking-tight truncate">
+                Canais
+              </h3>
+            </div>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <a
+                href="https://whatsapp.com/channel/0029Vb8m8IX11ulGv1sUQy1B"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onOpenCanalWhatsApp}
+                className="text-xs sm:text-[13px] font-bold text-[#1ea851] hover:text-[#17873f] hover:underline transition-colors"
+              >
+                WhatsApp
+              </a>
+              <span className="text-zinc-300 text-xs select-none">•</span>
+              <a
+                href="https://t.me/ofertasrosleon"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onOpenCanalTelegram}
+                className="text-xs sm:text-[13px] font-bold text-[#229ED9] hover:text-[#1b82b3] hover:underline transition-colors"
+              >
+                Telegram
+              </a>
+            </div>
+            <p className="text-zinc-600 text-[10.5px] sm:text-[11.5px] leading-snug mt-0.5">
+              Enviamos ofertas gerais.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* 5. Footer Text */}
@@ -188,7 +190,7 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
         </p>
       </div>
 
-      {/* 6. Proof of Result Block (Compact 91,7%) */}
+      {/* 6. Proof of Result Block (Compact 87,8%) */}
       <div className="bg-emerald-50/80 border border-emerald-200/80 rounded-xl p-2.5 flex items-center justify-between gap-3 shadow-2xs">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-700 flex items-center justify-center shrink-0">
@@ -207,7 +209,7 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
 
         <div className="shrink-0">
           <span className="text-emerald-600 font-black text-lg sm:text-xl bg-white px-2.5 py-1 rounded-lg border border-emerald-200/80 shadow-2xs">
-            91,7%
+            87,8%
           </span>
         </div>
       </div>

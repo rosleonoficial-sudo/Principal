@@ -12,15 +12,26 @@ import { Sparkles, ArrowRight, ShieldCheck, HelpCircle } from "lucide-react";
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleOpenEletronicos = (e?: React.MouseEvent) => {
-    if (e) e.preventDefault();
+  const PIXEL_02_ID = "954536017305711";
+
+  const trackSingleLead = (pixelId: string, contentName: string) => {
     if (typeof window !== "undefined" && (window as any).fbq) {
       try {
-        (window as any).fbq("trackSingle", "1319209950176987", "Lead", { content_name: "Grupo Eletrônicos", value: 0, currency: "BRL" });
+        (window as any).fbq("trackSingle", pixelId, "Lead", {
+          content_name: contentName,
+          value: 0,
+          currency: "BRL",
+        });
       } catch (err) {
         console.error("Error sending pixel event:", err);
       }
     }
+  };
+
+  const handleOpenEletronicos = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    trackSingleLead("1319209950176987", "Grupo Eletrônicos");
+    trackSingleLead(PIXEL_02_ID, "Grupo Eletrônicos");
     setTimeout(() => {
       window.open("https://chat.whatsapp.com/BpyBcv6Rnk37onN4NWmslV?s=cl&p=a&iam=2", "_blank");
     }, 150);
@@ -28,13 +39,8 @@ export default function App() {
 
   const handleOpenFitness = (e?: React.MouseEvent) => {
     if (e) e.preventDefault();
-    if (typeof window !== "undefined" && (window as any).fbq) {
-      try {
-        (window as any).fbq("trackSingle", "1335109292111834", "Lead", { content_name: "Grupo Fitness", value: 0, currency: "BRL" });
-      } catch (err) {
-        console.error("Error sending pixel event:", err);
-      }
-    }
+    trackSingleLead("1335109292111834", "Grupo Fitness");
+    trackSingleLead(PIXEL_02_ID, "Grupo Fitness");
     setTimeout(() => {
       window.open("https://chat.whatsapp.com/L4PZK11TC3E3sGuCiUPCEp", "_blank");
     }, 150);
@@ -42,13 +48,7 @@ export default function App() {
 
   const handleOpenOfertasGerais = (e?: React.MouseEvent) => {
     if (e) e.preventDefault();
-    if (typeof window !== "undefined" && (window as any).fbq) {
-      try {
-        (window as any).fbq("trackSingle", "954536017305711", "Lead", { content_name: "Grupo Ofertas Gerais", value: 0, currency: "BRL" });
-      } catch (err) {
-        console.error("Error sending pixel event:", err);
-      }
-    }
+    trackSingleLead(PIXEL_02_ID, "Grupo Ofertas Gerais");
     setTimeout(() => {
       window.open("https://chat.whatsapp.com/I1IMrcxCyx32plMokMXim0?s=cl&p=i&ilr=2", "_blank");
     }, 150);
@@ -56,16 +56,19 @@ export default function App() {
 
   const handleOpenAutomotivo = (e?: React.MouseEvent) => {
     if (e) e.preventDefault();
-    if (typeof window !== "undefined" && (window as any).fbq) {
-      try {
-        (window as any).fbq("trackSingle", "2242768386566902", "Lead", { content_name: "Grupo Automotivo", value: 0, currency: "BRL" });
-      } catch (err) {
-        console.error("Error sending pixel event:", err);
-      }
-    }
+    trackSingleLead("2242768386566902", "Grupo Automotivo");
+    trackSingleLead(PIXEL_02_ID, "Grupo Automotivo");
     setTimeout(() => {
       window.open("https://chat.whatsapp.com/JR2u2DVpN0a70YxHIgpaX7?s=cl&p=a&mlu=4&ilr=4&iam=2", "_blank");
     }, 150);
+  };
+
+  const handleOpenCanalWhatsApp = () => {
+    trackSingleLead(PIXEL_02_ID, "Canal do WhatsApp");
+  };
+
+  const handleOpenCanalTelegram = () => {
+    trackSingleLead(PIXEL_02_ID, "Canal do Telegram");
   };
 
   return (
@@ -73,33 +76,30 @@ export default function App() {
       
       {/* 1. Top Urgent Bar */}
       <div className="w-full bg-[#FF6A00] text-white py-3.5 px-4 text-center text-xs sm:text-sm font-extrabold tracking-wide uppercase shadow-md select-none">
-        ATENÇÃO: ÚLTIMAS VAGAS GRATUITAS NO GRUPO!
+        ATENÇÃO: APROVEITE ENQUANTO ESTA PÁGINA APARECE PRA VOCÊ!
       </div>
 
       {/* 2. Main Promotions Presentation Area */}
-      <header className="w-full max-w-4xl mx-auto px-4 mt-4 sm:mt-6 text-center flex flex-col items-center">
-        {/* Dynamic Display Typography Blocks */}
-        <h1 className="font-display font-black text-xl sm:text-3xl lg:text-4xl text-zinc-950 tracking-tighter uppercase leading-[1.1] mb-1">
-          A BLACK ESTÁ CHEGANDO
-        </h1>
-        <h2 className="font-display font-black text-xl sm:text-3xl lg:text-4xl text-zinc-950 tracking-tight uppercase leading-[1.1] mb-2">
-          E OS PREÇOS JÁ COMEÇARAM A BAIXAR!
-        </h2>
-        
-        {/* Highlight Banner */}
-        <div className="my-1 select-none transform hover:scale-105 transition-transform duration-300">
-          <span className="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-[#00C853] tracking-tighter uppercase leading-none drop-shadow-xs">
-            ECONOMIZE ATÉ 70%
-          </span>
-        </div>
+      <header className="w-full max-w-6xl mx-auto px-4 mt-4 sm:mt-6 text-center flex flex-col items-center">
+        {/* Small Gray Eyebrow */}
+        <p className="text-xs sm:text-sm md:text-base text-zinc-500 font-semibold tracking-normal mb-2 max-w-xl leading-snug">
+          A Black Friday acabou. Reforma tributária e novas taxas no radar.
+        </p>
 
-        <h3 className="font-display font-black text-xl sm:text-3xl lg:text-4xl text-zinc-950 tracking-tight uppercase leading-[1.1] mt-1 mb-2">
-          NAS MELHORES PROMOÇÕES
-        </h3>
+        {/* Single Combined Bold Headline */}
+        <h1 className="font-display font-black text-[19px] min-[390px]:text-xl sm:text-2xl md:text-[26px] lg:text-[31px] xl:text-[35px] tracking-tight uppercase leading-[1.18] mb-2.5">
+          <span className="text-[#FF6A00] block sm:inline">OS PREÇOS PODEM SUBIR.</span>{" "}
+          <span className="text-zinc-950">MAS EU TE AJUDO A </span>
+          <span className="text-[#00C853] whitespace-nowrap">PAGAR MAIS BARATO.</span>
+        </h1>
 
         {/* Subheadline */}
-        <p className="text-sm sm:text-base text-zinc-700 font-semibold tracking-normal mt-0.5 mb-1 text-center max-w-xl">
-          Este é só um exemplo! Também temos grupos de Fitness, Automotivo e Promoções Gerais.
+        <p className="text-[15px] sm:text-base md:text-lg text-zinc-700 font-medium tracking-normal mt-0.5 mb-1 text-center max-w-xl leading-relaxed">
+          Eu garimpo as ofertas e mando o{" "}
+          <strong className="font-extrabold underline underline-offset-2 text-zinc-900">
+            link e o cupom
+          </strong>{" "}
+          direto no seu WhatsApp.
         </p>
       </header>
 
@@ -156,6 +156,7 @@ export default function App() {
             href="https://t.me/ofertasrosleon"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handleOpenCanalTelegram}
             className="group w-full max-w-md bg-[#229ED9] hover:bg-[#1e8ec3] active:scale-[0.98] text-white font-black py-3.5 sm:py-4 px-6 sm:px-8 rounded-full shadow-[0_10px_30px_rgba(34,158,217,0.35)] transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer outline-none relative overflow-hidden whitespace-nowrap text-[13px] min-[390px]:text-sm sm:text-lg md:text-xl mt-2.5 animate-pulse-gentle"
           >
             {/* Gloss shine reflection effect */}
@@ -174,12 +175,6 @@ export default function App() {
             
             <span className="tracking-wide uppercase font-black text-dark-stroke z-10">Canal do Telegram</span>
           </a>
-
-          {/* Critical Warning notification label */}
-          <div className="flex items-center gap-1.5 mt-3 text-xs sm:text-sm font-bold text-zinc-800 select-none">
-            <span role="img" aria-label="warning" className="text-base">🚨</span>
-            <span className="uppercase tracking-wide">AVISO: Últimas vagas gratuitas!</span>
-          </div>
         </div>
 
         {/* Real-time viewer count badge below buttons */}
@@ -209,6 +204,8 @@ export default function App() {
               onOpenFitness={handleOpenFitness}
               onOpenAutomotivo={handleOpenAutomotivo}
               onOpenOfertasGerais={handleOpenOfertasGerais}
+              onOpenCanalWhatsApp={handleOpenCanalWhatsApp}
+              onOpenCanalTelegram={handleOpenCanalTelegram}
             />
           </div>
         </div>
