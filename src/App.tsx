@@ -50,7 +50,7 @@ export default function App() {
       }
     }
     setTimeout(() => {
-      window.open("https://chat.whatsapp.com/LHlOvAQouIV1IsPk7LI6Rr?s=cl&p=i&mlu=4", "_blank");
+      window.open("https://chat.whatsapp.com/I1IMrcxCyx32plMokMXim0?s=cl&p=i&ilr=2", "_blank");
     }, 150);
   };
 
