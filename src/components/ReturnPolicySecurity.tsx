@@ -14,7 +14,7 @@ export const ReturnPolicySecurity: React.FC = () => {
   return (
     <section className="w-full bg-gradient-to-b from-emerald-50/60 to-white py-6 px-4 border-t border-emerald-100/80 flex flex-col items-center">
       {/* Warranty Card Box */}
-      <div className="w-[72%] max-w-[416px] mx-auto bg-white rounded-2xl p-4 sm:p-5 shadow-md border border-emerald-200/80 relative overflow-hidden flex flex-col items-center">
+      <div className="w-full sm:w-[85%] max-w-[416px] mx-auto bg-white rounded-2xl p-4 sm:p-5 shadow-md border border-emerald-200/80 relative overflow-hidden flex flex-col items-center">
         
         {/* Decorative Top Accent Bar */}
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-500" />
@@ -53,7 +53,7 @@ export const ReturnPolicySecurity: React.FC = () => {
       {/* Pulsing Yellow CTA Button (Outside the box) */}
       <button
         onClick={handleScrollToButtons}
-        className="mt-3.5 w-[72%] max-w-[416px] bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-zinc-950 font-black py-3.5 px-4 rounded-full shadow-[0_0_20px_rgba(250,204,21,0.6)] hover:shadow-[0_0_30px_rgba(250,204,21,0.85)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer outline-none relative overflow-hidden text-xs sm:text-sm tracking-wider uppercase border-2 border-yellow-300 animate-pulse"
+        className="mt-3.5 w-full sm:w-[85%] max-w-[416px] bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-zinc-950 font-black py-3.5 px-4 rounded-full shadow-[0_0_20px_rgba(250,204,21,0.6)] hover:shadow-[0_0_30px_rgba(250,204,21,0.85)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer outline-none relative overflow-hidden text-xs sm:text-sm tracking-wider uppercase border-2 border-yellow-300 animate-pulse"
       >
         {/* Gloss shine reflection effect */}
         <div className="absolute inset-x-0 top-0 h-1/2 bg-white/40 rounded-t-full pointer-events-none" />

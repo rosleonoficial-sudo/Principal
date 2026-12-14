@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { UserPlus } from "lucide-react";
 import { NAMES_LIST } from "../data/names";
 
@@ -123,30 +122,26 @@ export default function GroupNotification() {
 
   return (
     <div className="fixed bottom-4 left-4 z-40 pointer-events-none select-none max-w-[280px] sm:max-w-xs">
-      <AnimatePresence mode="wait">
-        {visible && (
-          <motion.div
-            key={`${actualNameIndex}-${currentName}`}
-            initial={{ opacity: 0, y: 20, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="pointer-events-auto flex items-center gap-2.5 bg-zinc-900/95 text-white px-3.5 py-2.5 rounded-xl border border-emerald-500/30 shadow-lg backdrop-blur-md text-xs sm:text-sm font-medium"
-          >
-            <div className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 shrink-0 border border-emerald-500/40">
-              <UserPlus className="w-4 h-4 text-emerald-400" />
-            </div>
-            <div className="flex flex-col leading-tight overflow-hidden">
-              <span className="font-bold text-zinc-100 truncate">
-                {currentName}
-              </span>
-              <span className="text-[11px] text-emerald-400 font-medium">
-                entrou no grupo!
-              </span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        key={`${actualNameIndex}-${currentName}`}
+        className={`flex items-center gap-2.5 bg-zinc-900/95 text-white px-3.5 py-2.5 rounded-xl border border-emerald-500/30 shadow-lg backdrop-blur-md text-xs sm:text-sm font-medium transition-all duration-300 ease-out ${
+          visible
+            ? "pointer-events-auto opacity-100 translate-y-0 scale-100"
+            : "pointer-events-none opacity-0 translate-y-4 scale-95"
+        }`}
+      >
+        <div className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 shrink-0 border border-emerald-500/40">
+          <UserPlus className="w-4 h-4 text-emerald-400" />
+        </div>
+        <div className="flex flex-col leading-tight overflow-hidden">
+          <span className="font-bold text-zinc-100 truncate">
+            {currentName}
+          </span>
+          <span className="text-[11px] text-emerald-400 font-medium">
+            entrou no grupo!
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

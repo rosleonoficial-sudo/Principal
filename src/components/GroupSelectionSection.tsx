@@ -183,15 +183,8 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
         </div>
       </div>
 
-      {/* 5. Footer Text */}
-      <div className="text-center mt-3 mb-3">
-        <p className="text-zinc-700 text-xs font-semibold">
-          💚 Quer aproveitar tudo? Entre nos 4 grupos.
-        </p>
-      </div>
-
-      {/* 6. Proof of Result Block (Compact 87,8%) */}
-      <div className="bg-emerald-50/80 border border-emerald-200/80 rounded-xl p-2.5 flex items-center justify-between gap-3 shadow-2xs">
+      {/* 5. Proof of Result Block (Compact 87,8%) */}
+      <div className="mt-3 bg-emerald-50/80 border border-emerald-200/80 rounded-xl p-2.5 flex items-center justify-between gap-2.5 sm:gap-3 shadow-2xs">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-700 flex items-center justify-center shrink-0">
             <TrendingUp className="w-4 h-4 stroke-[2.5]" />
@@ -216,10 +209,12 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
 
       {/* Responsive Community Rosleon Image & Yellow CTA Button */}
       <div className="mt-4 w-full flex flex-col items-center justify-center">
-        <div className="w-[75%] max-w-[432px] mx-auto bg-white rounded-3xl border border-zinc-300 overflow-hidden shadow-2xl p-1 sm:p-2 transition-all duration-300">
+        <div className="w-full sm:w-[85%] max-w-[432px] mx-auto bg-white rounded-3xl border border-zinc-300 overflow-hidden shadow-2xl p-1 sm:p-2 transition-all duration-300">
           <img
             src="https://i.postimg.cc/Ghj7fJ78/Chat-GPT-Image-6-de-ago-de-2026-13-21-03.png"
             alt="Comunidade Rosleon Oficial"
+            loading="lazy"
+            decoding="async"
             className="w-full h-auto block rounded-2xl shadow-sm object-contain"
             referrerPolicy="no-referrer"
           />
@@ -227,7 +222,7 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
 
         <button
           onClick={handleScrollToButtons}
-          className="mt-3.5 w-[75%] max-w-[432px] bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-zinc-950 font-black py-3.5 px-6 rounded-full shadow-[0_0_25px_rgba(250,204,21,0.65)] hover:shadow-[0_0_35px_rgba(250,204,21,0.9)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer outline-none relative overflow-hidden text-sm sm:text-base md:text-lg tracking-wider uppercase border-2 border-yellow-300 animate-pulse"
+          className="mt-3.5 w-full sm:w-[85%] max-w-[432px] bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-zinc-950 font-black py-3.5 px-6 rounded-full shadow-[0_0_25px_rgba(250,204,21,0.65)] hover:shadow-[0_0_35px_rgba(250,204,21,0.9)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer outline-none relative overflow-hidden text-sm sm:text-base md:text-lg tracking-wider uppercase border-2 border-yellow-300 animate-pulse"
         >
           <div className="absolute inset-x-0 top-0 h-1/2 bg-white/40 rounded-t-full pointer-events-none" />
           <ArrowUp className="w-5 h-5 sm:w-6 sm:h-6 text-zinc-950 stroke-[3] z-10 animate-bounce" />
