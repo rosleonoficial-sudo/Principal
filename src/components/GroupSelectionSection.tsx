@@ -1,8 +1,10 @@
 import React from 'react';
-import { Smartphone, Home, Star, Plus, TrendingUp, Calendar, ArrowUp, Megaphone } from 'lucide-react';
+import { Smartphone, Dumbbell, Car, Home, Star, Plus, TrendingUp, Calendar, ArrowUp, Megaphone } from 'lucide-react';
 
 interface GroupSelectionSectionProps {
   onOpenEletronicos?: (e?: React.MouseEvent) => void;
+  onOpenFitness?: (e?: React.MouseEvent) => void;
+  onOpenAutomotivo?: (e?: React.MouseEvent) => void;
 }
 
 const scrollToTarget = (targetId: string) => {
@@ -41,6 +43,8 @@ const scrollToTarget = (targetId: string) => {
 
 export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
   onOpenEletronicos,
+  onOpenFitness,
+  onOpenAutomotivo,
 }) => {
   const handleScrollToButtons = () => {
     scrollToTarget('action-buttons');
@@ -85,42 +89,9 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
         </p>
       </div>
 
-      {/* 3 & 4. Compact Group Cards */}
+      {/* 3 & 4. Compact Group Cards (same order as top CTA buttons) */}
       <div className="space-y-2">
-        {/* Card 1: Grupo Eletrônicos */}
-        <div 
-          onClick={onOpenEletronicos || handleScrollToButtons}
-          className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all cursor-pointer active:scale-[0.98]"
-        >
-          {/* Left Visual Container */}
-          <div className="w-[85px] sm:w-[95px] h-[58px] sm:h-[62px] bg-gradient-to-br from-emerald-500/10 via-teal-500/15 to-emerald-600/20 rounded-lg flex flex-col items-center justify-center relative overflow-hidden shrink-0 border border-emerald-200/60 p-0.5 text-center">
-            <div className="flex items-center justify-center gap-0.5 text-base sm:text-lg select-none mb-0.5">
-              <span>📱</span>
-              <span>🎧</span>
-              <span>⌚</span>
-            </div>
-            <span className="text-emerald-700 bg-emerald-100/90 px-1.5 py-0.2 rounded-full text-[8px] font-bold shadow-2xs leading-none">
-              Tech & Gadgets
-            </span>
-          </div>
-
-          {/* Right Text Info */}
-          <div className="flex-1 min-w-0 text-left">
-            <div className="flex items-center gap-1 mb-0.5">
-              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0">
-                <Smartphone className="w-2.5 h-2.5 stroke-[2.5]" />
-              </div>
-              <h3 className="text-xs sm:text-sm font-black text-zinc-900 tracking-tight truncate">
-                Grupo Eletrônicos
-              </h3>
-            </div>
-            <p className="text-zinc-700 text-[10.5px] sm:text-[11.5px] leading-snug">
-              Celulares, <strong className="text-zinc-900 font-bold">caixas de som</strong>, eletrônicos e acessórios com <strong className="text-emerald-600 font-bold">descontos imperdíveis.</strong>
-            </p>
-          </div>
-        </div>
-
-        {/* Card 2: Grupo Ofertas Gerais (Internal scroll shortcut to top Ofertas Gerais button) */}
+        {/* Card 1: Grupo Ofertas Gerais (Internal scroll shortcut to top Ofertas Gerais button) */}
         <div 
           id="card-ofertas-gerais"
           role="button"
@@ -154,6 +125,117 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
             </div>
             <p className="text-zinc-700 text-[10.5px] sm:text-[11.5px] leading-snug">
               Casa, ferramentas, <strong className="text-zinc-900 font-bold">roupas, perfumes</strong> e muito mais com <strong className="text-emerald-600 font-bold">descontos todos os dias.</strong>
+            </p>
+          </div>
+        </div>
+
+        {/* Card 2: Grupo Eletrônicos */}
+        <div 
+          id="card-eletronicos"
+          role="button"
+          tabIndex={0}
+          onClick={onOpenEletronicos || handleScrollToButtons}
+          onKeyDown={(e) => handleCardKeyDown(e, () => (onOpenEletronicos ? onOpenEletronicos() : handleScrollToButtons()))}
+          className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all cursor-pointer active:scale-[0.98]"
+        >
+          {/* Left Visual Container */}
+          <div className="w-[85px] sm:w-[95px] h-[58px] sm:h-[62px] bg-gradient-to-br from-emerald-500/10 via-teal-500/15 to-emerald-600/20 rounded-lg flex flex-col items-center justify-center relative overflow-hidden shrink-0 border border-emerald-200/60 p-0.5 text-center">
+            <div className="flex items-center justify-center gap-0.5 text-base sm:text-lg select-none mb-0.5">
+              <span>📱</span>
+              <span>🎧</span>
+              <span>⌚</span>
+            </div>
+            <span className="text-emerald-700 bg-emerald-100/90 px-1.5 py-0.2 rounded-full text-[8px] font-bold shadow-2xs leading-none">
+              Tech & Gadgets
+            </span>
+          </div>
+
+          {/* Right Text Info */}
+          <div className="flex-1 min-w-0 text-left">
+            <div className="flex items-center gap-1 mb-0.5">
+              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0">
+                <Smartphone className="w-2.5 h-2.5 stroke-[2.5]" />
+              </div>
+              <h3 className="text-xs sm:text-sm font-black text-zinc-900 tracking-tight truncate">
+                Grupo Eletrônicos
+              </h3>
+            </div>
+            <p className="text-zinc-700 text-[10.5px] sm:text-[11.5px] leading-snug">
+              Celulares, <strong className="text-zinc-900 font-bold">caixas de som</strong>, eletrônicos e acessórios com <strong className="text-emerald-600 font-bold">descontos imperdíveis.</strong>
+            </p>
+          </div>
+        </div>
+
+        {/* Card 3: Grupo Fitness */}
+        <div 
+          id="card-fitness"
+          role="button"
+          tabIndex={0}
+          onClick={onOpenFitness || handleScrollToButtons}
+          onKeyDown={(e) => handleCardKeyDown(e, () => (onOpenFitness ? onOpenFitness() : handleScrollToButtons()))}
+          className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-rose-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all cursor-pointer active:scale-[0.98]"
+        >
+          {/* Left Visual Container */}
+          <div className="w-[85px] sm:w-[95px] h-[58px] sm:h-[62px] bg-gradient-to-br from-rose-500/10 via-orange-500/15 to-rose-600/20 rounded-lg flex flex-col items-center justify-center relative overflow-hidden shrink-0 border border-rose-200/60 p-0.5 text-center">
+            <div className="flex items-center justify-center gap-0.5 text-base sm:text-lg select-none mb-0.5">
+              <span>🏋️</span>
+              <span>💪</span>
+              <span>👟</span>
+            </div>
+            <span className="text-rose-700 bg-rose-100/90 px-1.5 py-0.2 rounded-full text-[8px] font-bold shadow-2xs leading-none">
+              Saúde & Treino
+            </span>
+          </div>
+
+          {/* Right Text Info */}
+          <div className="flex-1 min-w-0 text-left">
+            <div className="flex items-center gap-1 mb-0.5">
+              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded bg-rose-100/80 text-rose-600 flex items-center justify-center shrink-0">
+                <Dumbbell className="w-2.5 h-2.5 stroke-[2.5]" />
+              </div>
+              <h3 className="text-xs sm:text-sm font-black text-zinc-900 tracking-tight truncate">
+                Grupo Fitness
+              </h3>
+            </div>
+            <p className="text-zinc-700 text-[10.5px] sm:text-[11.5px] leading-snug">
+              Suplementos, <strong className="text-zinc-900 font-bold">whey, creatina</strong>, roupas e acessórios de treino com <strong className="text-emerald-600 font-bold">preços lá embaixo.</strong>
+            </p>
+          </div>
+        </div>
+
+        {/* Card 4: Grupo Automotivo */}
+        <div 
+          id="card-automotivo"
+          role="button"
+          tabIndex={0}
+          onClick={onOpenAutomotivo || handleScrollToButtons}
+          onKeyDown={(e) => handleCardKeyDown(e, () => (onOpenAutomotivo ? onOpenAutomotivo() : handleScrollToButtons()))}
+          className="bg-white rounded-xl border border-zinc-200/90 shadow-2xs hover:shadow-md hover:border-blue-300 p-2 sm:p-2.5 flex flex-row items-center gap-2.5 transition-all cursor-pointer active:scale-[0.98]"
+        >
+          {/* Left Visual Container */}
+          <div className="w-[85px] sm:w-[95px] h-[58px] sm:h-[62px] bg-gradient-to-br from-blue-500/10 via-indigo-500/15 to-slate-600/20 rounded-lg flex flex-col items-center justify-center relative overflow-hidden shrink-0 border border-blue-200/60 p-0.5 text-center">
+            <div className="flex items-center justify-center gap-0.5 text-base sm:text-lg select-none mb-0.5">
+              <span>🚗</span>
+              <span>🔧</span>
+              <span>✨</span>
+            </div>
+            <span className="text-blue-700 bg-blue-100/90 px-1.5 py-0.2 rounded-full text-[8px] font-bold shadow-2xs leading-none">
+              Carro & Moto
+            </span>
+          </div>
+
+          {/* Right Text Info */}
+          <div className="flex-1 min-w-0 text-left">
+            <div className="flex items-center gap-1 mb-0.5">
+              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded bg-blue-100/80 text-blue-600 flex items-center justify-center shrink-0">
+                <Car className="w-2.5 h-2.5 stroke-[2.5]" />
+              </div>
+              <h3 className="text-xs sm:text-sm font-black text-zinc-900 tracking-tight truncate">
+                Grupo Automotivo
+              </h3>
+            </div>
+            <p className="text-zinc-700 text-[10.5px] sm:text-[11.5px] leading-snug">
+              Estética automotiva, <strong className="text-zinc-900 font-bold">acessórios, peças</strong> e cuidados para carro e moto com <strong className="text-emerald-600 font-bold">ótimos descontos.</strong>
             </p>
           </div>
         </div>
@@ -243,8 +325,8 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
       </div>
 
       {/* Responsive Community Rosleon Image & Yellow CTA Button */}
-      <div className="mt-4 w-full flex flex-col items-center justify-center">
-        <div className="w-full sm:w-[85%] max-w-[432px] mx-auto bg-white rounded-3xl border border-zinc-300 overflow-hidden shadow-2xl p-1 sm:p-2 transition-all duration-300">
+      <div className="mt-3 w-full flex flex-col items-center justify-center">
+        <div className="w-[85%] sm:w-[72.25%] max-w-[367px] mx-auto bg-white rounded-3xl border border-zinc-300 overflow-hidden shadow-2xl p-1 sm:p-1.5 transition-all duration-300">
           <img
             src="https://i.postimg.cc/Ghj7fJ78/Chat-GPT-Image-6-de-ago-de-2026-13-21-03.png"
             alt="Comunidade Rosleon Oficial"
