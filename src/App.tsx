@@ -31,7 +31,7 @@ export default function App() {
   };
 
   const handleOpenOfertasGerais = (e?: React.MouseEvent) =>
-    openGroupWithLead("https://chat.whatsapp.com/I1IMrcxCyx32plMokMXim0?s=cl&p=i&ilr=2", e);
+    openGroupWithLead("https://chat.whatsapp.com/G4lV12RapgX4fVlfTdajs4?s=cl&p=a&iam=2", e);
 
   const handleOpenEletronicos = (e?: React.MouseEvent) =>
     openGroupWithLead("https://chat.whatsapp.com/BpyBcv6Rnk37onN4NWmslV?s=cl&p=a&iam=2", e);
