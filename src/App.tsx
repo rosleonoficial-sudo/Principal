@@ -34,7 +34,7 @@ export default function App() {
     openGroupWithLead("https://chat.whatsapp.com/BQTAC2Yo8XRFc3CRP4BdSr", e);
 
   const handleOpenEletronicos = (e?: React.MouseEvent) =>
-    openGroupWithLead("https://chat.whatsapp.com/EWMXdwArhSGFuZ8ALe3hAd", e);
+    openGroupWithLead("https://chat.whatsapp.com/CHylhsS7T3m08VI8lPVf3S?s=cl&p=a&iam=2", e);
 
   const handleOpenFitness = (e?: React.MouseEvent) =>
     openGroupWithLead("https://chat.whatsapp.com/Gix4IxiL9OE0Rr82qZP5Xp?s=cl&p=a&iam=2", e);
