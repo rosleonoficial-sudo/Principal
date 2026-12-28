@@ -138,7 +138,7 @@ export default function GroupNotification() {
             {currentName}
           </span>
           <span className="text-[11px] text-emerald-400 font-medium">
-            entrou no grupo!
+            seguiu o canal!
           </span>
         </div>
       </div>

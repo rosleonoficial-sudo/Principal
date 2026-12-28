@@ -73,7 +73,7 @@ export const PastOffersCarousel: React.FC = () => {
       {/* Title & Description */}
       <div className="text-center mb-3 sm:mb-4">
         <h2 className="font-display font-black text-lg sm:text-xl md:text-2xl text-zinc-950 tracking-tight leading-tight mb-1">
-          🔥 Ofertas que já passaram pelos grupos
+          🔥 Ofertas que já passaram pelos canais
         </h2>
 
         <p className="text-xs sm:text-sm text-zinc-600 font-medium max-w-xl mx-auto leading-normal">
