@@ -55,7 +55,7 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
   };
 
   const handleScrollToChannels = () => {
-    scrollToTarget('channel-buttons');
+    scrollToTarget('action-buttons');
   };
 
   const handleCardKeyDown = (e: React.KeyboardEvent, action: () => void) => {
@@ -240,7 +240,7 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
           </div>
         </div>
 
-        {/* Card 3: Canais (Internal scroll shortcut to top Canal do WhatsApp & Telegram buttons) */}
+        {/* Card 5: Canais (Internal scroll shortcut to top buttons) */}
         <div
           id="card-canais"
           role="button"
@@ -259,14 +259,6 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
                 aria-hidden="true"
               >
                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.437 0 9.852-4.386 9.855-9.775.002-2.611-1.013-5.065-2.859-6.91-1.845-1.847-4.3-2.864-6.912-2.865-5.44 0-9.856 4.385-9.86 9.776-.001 1.916.499 3.79 1.447 5.4l-.94 3.43 3.519-.918zM17.487 14.39c-.3-.149-1.772-.874-2.042-.973-.27-.099-.467-.149-.662.149-.195.297-.756.973-.927 1.171-.171.197-.341.221-.641.073-.3-.149-1.265-.466-2.41-1.487-.891-.795-1.493-1.778-1.668-2.076-.175-.297-.019-.458.13-.606.134-.133.3-.347.45-.52.149-.174.199-.297.299-.496.099-.198.05-.372-.025-.521-.075-.149-.662-1.595-.908-2.189-.24-.578-.48-.5-.662-.51-.17-.008-.367-.01-.563-.01-.197 0-.518.074-.789.372-.27.297-1.03 1.011-1.03 2.463 0 1.453 1.056 2.858 1.203 3.056.149.198 2.078 3.175 5.037 4.453.704.304 1.253.486 1.68.621.71.224 1.354.193 1.864.118.57-.085 1.771-.724 2.022-1.423.25-.699.25-1.298.175-1.422-.075-.125-.27-.199-.57-.349z" />
-              </svg>
-              {/* Telegram Icon */}
-              <svg
-                className="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-current text-[#229ED9]"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.459 0 .661-.21.918-.46l2.204-2.144 4.584 3.385c.845.466 1.454.226 1.665-.783l3.008-14.168c.309-1.238-.472-1.8-1.472-1.345z" />
               </svg>
             </div>
             <span className="text-zinc-700 bg-white/90 px-1.5 py-0.2 rounded-full text-[7.5px] font-bold shadow-2xs leading-none">
@@ -287,10 +279,6 @@ export const GroupSelectionSection: React.FC<GroupSelectionSectionProps> = ({
             <div className="flex items-center gap-2.5 flex-wrap">
               <span className="text-xs sm:text-[13px] font-bold text-[#1ea851]">
                 WhatsApp
-              </span>
-              <span className="text-zinc-300 text-xs select-none">•</span>
-              <span className="text-xs sm:text-[13px] font-bold text-[#229ED9]">
-                Telegram
               </span>
             </div>
             <p className="text-zinc-600 text-[10.5px] sm:text-[11.5px] leading-snug mt-0.5">

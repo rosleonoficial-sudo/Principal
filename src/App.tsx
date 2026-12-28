@@ -31,20 +31,16 @@ export default function App() {
   };
 
   const handleOpenOfertasGerais = (e?: React.MouseEvent) =>
-    openGroupWithLead("https://whatsapp.com/channel/0029VbE8o5T23n3YhIykt61W", e);
+    openGroupWithLead("https://chat.whatsapp.com/BQTAC2Yo8XRFc3CRP4BdSr", e);
 
   const handleOpenEletronicos = (e?: React.MouseEvent) =>
-    openGroupWithLead("https://whatsapp.com/channel/0029Vb9Vxl0ElagoU9w2uU0F", e);
+    openGroupWithLead("https://chat.whatsapp.com/EWMXdwArhSGFuZ8ALe3hAd", e);
 
   const handleOpenFitness = (e?: React.MouseEvent) =>
-    openGroupWithLead("https://whatsapp.com/channel/0029VbEf60B1iUxRM25rmS3H", e);
+    openGroupWithLead("https://chat.whatsapp.com/Gix4IxiL9OE0Rr82qZP5Xp?s=cl&p=a&iam=2", e);
 
   const handleOpenAutomotivo = (e?: React.MouseEvent) =>
-    openGroupWithLead("https://whatsapp.com/channel/0029Vb9jEliAzNbqOf8pwj0E", e);
-
-  const handleOpenCanalTelegram = () => {
-    trackSingleLead();
-  };
+    openGroupWithLead("https://chat.whatsapp.com/FhjrVpfJ3gjLTgJZCvOcUu?s=cl&p=a&iam=2", e);
 
   return (
     <div className="min-h-screen bg-white font-sans flex flex-col text-zinc-950 overflow-x-clip selection:bg-orange-100 selection:text-orange-600">
@@ -173,34 +169,6 @@ export default function App() {
             
             <span className="tracking-[0.03em] uppercase font-extrabold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.28)] z-10">AUTOMOTIVOS EM PROMOÇÃO</span>
           </button>
-
-          <div id="channel-buttons" className="w-full flex flex-col items-center gap-[14px]">
-            {/* 5. Ofertas no Telegram CTA Button */}
-            <a
-              id="btn-canal-telegram"
-              href="https://t.me/ofertasrosleon"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleOpenCanalTelegram}
-              className="group w-full max-w-md h-[54px] sm:h-[60px] px-3 min-[360px]:px-6 sm:px-8 rounded-full bg-gradient-to-b from-[#2CA9E6] via-[#229ED9] to-[#1A84B8] border border-white/15 shadow-[0_4px_12px_rgba(34,158,217,0.22),inset_0_1px_0_rgba(255,255,255,0.22)] hover:shadow-[0_6px_16px_rgba(34,158,217,0.28),inset_0_1px_0_rgba(255,255,255,0.28)] hover:brightness-[1.04] hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] text-white font-extrabold leading-none transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer outline-none relative overflow-hidden whitespace-nowrap text-[13px] min-[375px]:text-[14.5px] sm:text-[17px] md:text-[18px]"
-            >
-              {/* Subtle top highlight */}
-              <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/15 to-transparent pointer-events-none" />
-              
-              {/* Subtle moving shine sweep */}
-              <div className="absolute inset-0 w-1/3 h-full bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none animate-shine-sweep" />
-              
-              {/* Telegram Paper Plane Icon */}
-              <svg 
-                className="w-5 h-5 sm:w-[22px] sm:h-[22px] fill-current text-white shrink-0 drop-shadow-[0_1px_1.5px_rgba(0,0,0,0.25)] z-10" 
-                viewBox="0 0 24 24"
-              >
-                <path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.459 0 .661-.21.918-.46l2.204-2.144 4.584 3.385c.845.466 1.454.226 1.665-.783l3.008-14.168c.309-1.238-.472-1.8-1.472-1.345z" />
-              </svg>
-              
-              <span className="tracking-[0.03em] uppercase font-extrabold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.3)] z-10">OFERTAS NO TELEGRAM</span>
-            </a>
-          </div>
         </div>
 
         {/* Real-time viewer count badge below buttons */}
